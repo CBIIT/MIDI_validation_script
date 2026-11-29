@@ -73,7 +73,7 @@ class file_indexer(object):
                 tag_path = ''
 
                 if tag.is_private:
-                    tag_label = str(tag.tag).strip().replace(r', ',r',')
+                    tag_label = f'({tag.tag.group:04x},{tag.tag.element:04x})'
 
                     part_01 = tag_label[1:5]
                     part_02 = tag_label[6:8]
@@ -85,12 +85,12 @@ class file_indexer(object):
                         private_creator = str(tag.private_creator).upper()
                         tag_label = f'({part_01},"{private_creator}",{part_03})'
                     else:
-                        tag_label = str(tag.tag).strip().replace(r', ',r',')
+                        tag_label = f'({tag.tag.group:04x},{tag.tag.element:04x})'
 
                 else:
                     private_creator = ''
 
-                    tag_label = str(tag.tag).strip().replace(r', ',r',')
+                    tag_label = f'({tag.tag.group:04x},{tag.tag.element:04x})'
 
                 #---------------------------------
 
